@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TK2 — Knowledge Management Assessment — PT. Astra Otoparts</title>
+<script src="deck-stage.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet"/>
+<meta name="ext-resource-dependency" content="uploads/astra_logo.png" data-resource-id="astra_logo"/>
+<meta name="ext-resource-dependency" content="uploads/factory_bg.jpeg" data-resource-id="factory_bg"/>
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
+    <rect width="120" height="80" fill="#004BBD"/>
+    <rect x="0" y="0" width="40" height="8" fill="#D0011B"/>
+    <rect x="15" y="22" width="90" height="8" rx="2" fill="white" opacity="0.9"/>
+    <rect x="15" y="34" width="60" height="5" rx="2" fill="white" opacity="0.5"/>
+    <rect x="15" y="48" width="85" height="3" rx="1" fill="white" opacity="0.3"/>
+    <rect x="15" y="55" width="70" height="3" rx="1" fill="white" opacity="0.3"/>
+    <rect x="15" y="62" width="78" height="3" rx="1" fill="white" opacity="0.3"/>
+  </svg>
+</template>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; font-family: 'Lato', 'Calibri', sans-serif; }
+
+  /* ── GLOBAL SLIDE STYLES ── */
+  section {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    position: relative;
+    background: #fff;
+    font-family: 'Lato', 'Calibri', sans-serif;
+  }
+
+  /* color tokens */
+  :root {
+    --blue: #004BBD;
+    --blue-dark: #003690;
+    --blue-light: #E8F0FC;
+    --red: #D0011B;
+    --gray-dark: #1A1A2E;
+    --gray-mid: #4A4A6A;
+    --gray-light: #F4F6FA;
+    --white: #FFFFFF;
+  }
+
+  /* ── SHARED LAYOUT HELPERS ── */
+  .slide-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .factory-bg {
+    position: absolute;
+    inset: 0;
+    background: url('uploads/factory_bg.jpeg') center/cover no-repeat;
+    opacity: 0.06;
+  }
+
+  /* ── HEADER BAR ── */
+  .header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 80px;
+    border-bottom: 3px solid var(--blue);
+    flex-shrink: 0;
+  }
+  .header-bar.dark {
+    background: var(--blue);
+    border-bottom: 3px solid var(--red);
+  }
+  .header-bar .logo { height: 52px; }
+  .header-bar .course-tag {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gray-mid);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .header-bar.dark .course-tag { color: rgba(255,255,255,0.7); }
+
+  /* ── FOOTER BAR ── */
+  .footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 80px;
+    background: var(--blue);
+    flex-shrink: 0;
+    margin-top: auto;
+  }
+  .footer-bar .footer-text {
+    font-size: 24px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 400;
+  }
+  .footer-bar .footer-right {
+    font-size: 24px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 700;
+  }
+
+  /* ── CONTENT AREA ── */
+  .content {
+    flex: 1;
+    padding: 52px 80px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    position: relative;
+  }
+
+  /* ── SLIDE TITLE ── */
+  .slide-title {
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--blue);
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+  .slide-subtitle {
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--gray-mid);
+    margin-top: -16px;
+  }
+  .section-tag {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: -12px;
+  }
+
+  /* ── BODY TEXT ── */
+  p.body-text {
+    font-size: 28px;
+    line-height: 1.6;
+    color: var(--gray-dark);
+    font-weight: 400;
+  }
+  p.body-text strong { color: var(--blue); font-weight: 700; }
+
+  /* ── TWO COL ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    flex: 1;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 36px;
+    flex: 1;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--gray-light);
+    border-left: 6px solid var(--blue);
+    padding: 32px 36px;
+    border-radius: 0 8px 8px 0;
+  }
+  .card.red { border-left-color: var(--red); }
+  .card-label {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--blue);
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+  .card-body {
+    font-size: 24px;
+    line-height: 1.55;
+    color: var(--gray-dark);
+  }
+  .card-body li { margin-bottom: 6px; padding-left: 4px; }
+
+  /* ── CONCLUSION BOX ── */
+  .conclusion {
+    background: var(--blue);
+    color: #fff;
+    padding: 28px 40px;
+    border-radius: 8px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .conclusion .icon { font-size: 36px; flex-shrink: 0; }
+  .conclusion strong { color: #FFD700; }
+
+  /* ── TABLE ── */
+  .km-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 24px;
+  }
+  .km-table th {
+    background: var(--blue);
+    color: #fff;
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .km-table td {
+    padding: 12px 18px;
+    border-bottom: 1px solid #e2e8f0;
+    line-height: 1.4;
+    color: var(--gray-dark);
+    vertical-align: top;
+  }
+  .km-table tr:nth-child(even) td { background: var(--blue-light); }
+  .km-table tr:hover td { background: #dde8f7; }
+  .badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 26px !important;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-high { background: #004BBD; color: #fff; }
+  .badge-med { background: #F79646; color: #fff; }
+  .badge-low { background: #9BBB59; color: #fff; }
+  .badge-prio { background: var(--red); color: #fff; }
+
+  /* ── SECTION DIVIDER SLIDE ── */
+  .section-slide {
+    width: 1920px;
+    height: 1080px;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .section-slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('uploads/factory_bg.jpeg') center/cover;
+    opacity: 0.08;
+  }
+  .section-slide .section-num {
+    position: absolute;
+    right: 80px;
+    bottom: 80px;
+    font-size: 220px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    letter-spacing: -8px;
+  }
+  .section-slide .inner {
+    position: relative;
+    padding: 0 120px;
+  }
+  .section-slide .bab-label {
+    font-size: 28px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 24px;
+  }
+  .section-slide h2 {
+    font-size: 72px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    text-transform: uppercase;
+    max-width: 1100px;
+    margin-bottom: 32px;
+  }
+  .section-slide p {
+    font-size: 28px;
+    color: rgba(255,255,255,0.75);
+    max-width: 900px;
+    line-height: 1.6;
+  }
+  .section-slide .red-bar {
+    width: 80px;
+    height: 8px;
+    background: var(--red);
+    margin-bottom: 28px;
+    border-radius: 4px;
+  }
+  .section-slide .logo-corner {
+    position: absolute;
+    top: 40px;
+    right: 80px;
+    height: 56px;
+    filter: brightness(0) invert(1);
+    opacity: 0.7;
+  }
+
+  /* ── BULLET LIST ── */
+  ul.blist {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  ul.blist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    font-size: 26px;
+    color: var(--gray-dark);
+    line-height: 1.45;
+  }
+  ul.blist li::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: var(--blue);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 10px;
+  }
+  ul.blist li strong { color: var(--blue); }
+
+  /* ── PLACEHOLDER SLIDE ── */
+  .placeholder-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .placeholder-box {
+    border: 3px dashed #c0c8d8;
+    border-radius: 16px;
+    padding: 60px 80px;
+    text-align: center;
+    background: #fafbfd;
+    max-width: 1200px;
+    width: 100%;
+  }
+  .placeholder-box .ph-icon {
+    font-size: 72px;
+    margin-bottom: 20px;
+    opacity: 0.4;
+  }
+  .placeholder-box h3 {
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--blue);
+    margin-bottom: 16px;
+  }
+  .placeholder-box p {
+    font-size: 26px;
+    color: var(--gray-mid);
+    line-height: 1.5;
+  }
+  .placeholder-box .tag {
+    display: inline-block;
+    background: #FFD700;
+    color: #1A1A2E;
+    font-size: 24px;
+    font-weight: 700;
+    padding: 8px 24px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 01 — COVER
+════════════════════════════════════════════════════════════ -->
+<section data-label="01 Cover">
+  <div style="width:1920px;height:1080px;background:var(--blue);display:flex;flex-direction:column;position:relative;overflow:hidden;">
+    <div class="factory-bg" style="opacity:0.1;"></div>
+    <!-- red diagonal accent -->
+    <div style="position:absolute;bottom:0;right:0;width:600px;height:400px;background:var(--red);clip-path:polygon(100% 0,100% 100%,0 100%);opacity:0.85;"></div>
+    <div style="position:absolute;bottom:0;right:0;width:400px;height:270px;background:#b0001a;clip-path:polygon(100% 0,100% 100%,0 100%);opacity:0.7;"></div>
+    <!-- logo top left -->
+    <div style="padding:48px 80px 0;">
+      <img src="uploads/astra_logo.png" style="height:60px;filter:brightness(0) invert(1);" alt="Astra Otoparts"/>
+    </div>
+    <!-- main content -->
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 120px;position:relative;">
+      <div style="font-size:26px;font-weight:700;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.2em;margin-bottom:16px;">Tugas Kelompok 2</div>
+      <div style="width:80px;height:6px;background:var(--red);border-radius:3px;margin-bottom:32px;"></div>
+      <h1 style="font-size:76px;font-weight:900;color:#fff;line-height:1.08;text-transform:uppercase;max-width:1200px;margin-bottom:24px;">Knowledge Management<br/>Assessment</h1>
+      <div style="font-size:34px;font-weight:400;color:rgba(255,255,255,0.8);margin-bottom:48px;">PT. Astra Otoparts</div>
+      <!-- team pill -->
+      <div style="display:inline-flex;align-items:center;gap:24px;background:rgba(255,255,255,0.12);border-radius:60px;padding:18px 36px;max-width:fit-content;">
+        <div style="width:48px;height:48px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;">1</div>
+        <div style="font-size:26px;color:rgba(255,255,255,0.9);font-weight:700;letter-spacing:0.04em;">KELOMPOK 1</div>
+      </div>
+    </div>
+    <!-- bottom strip -->
+    <div style="padding:28px 80px;border-top:2px solid rgba(255,255,255,0.15);display:flex;justify-content:space-between;align-items:center;position:relative;">
+      <div style="font-size:24px;color:rgba(255,255,255,0.6);">Fakultas Ilmu Komputer — Universitas Indonesia</div>
+      <div style="font-size:24px;color:rgba(255,255,255,0.6);">2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 02 — TIM KELOMPOK
+════════════════════════════════════════════════════════════ -->
+<section data-label="02 Tim Kelompok">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">Knowledge Management Assessment</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">Kelompok 1</div>
+      <div class="slide-title">Tim Presentasi</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;">
+        <div class="card" style="display:flex;align-items:center;gap:28px;">
+          <div style="width:72px;height:72px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;flex-shrink:0;">FA</div>
+          <div>
+            <div style="font-size:28px;font-weight:900;color:var(--gray-dark);">Farhan Adelio Prayata</div>
+            <div style="font-size:24px;color:var(--gray-mid);margin-top:4px;">2306240162</div>
+            <div style="font-size:24px;color:var(--red);font-weight:700;margin-top:6px;text-transform:uppercase;letter-spacing:0.06em;">Anggota 1 — Task &amp; Knowledge Characteristic</div>
+          </div>
+        </div>
+        <div class="card" style="display:flex;align-items:center;gap:28px;">
+          <div style="width:72px;height:72px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;flex-shrink:0;">MF</div>
+          <div>
+            <div style="font-size:28px;font-weight:900;color:var(--gray-dark);">Muhammad Fadhlan Arradhi</div>
+            <div style="font-size:24px;color:var(--gray-mid);margin-top:4px;">2306240061</div>
+            <div style="font-size:24px;color:var(--red);font-weight:700;margin-top:6px;text-transform:uppercase;letter-spacing:0.06em;">Anggota 2 — Organization &amp; Environment</div>
+          </div>
+        </div>
+        <div class="card" style="display:flex;align-items:center;gap:28px;">
+          <div style="width:72px;height:72px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;flex-shrink:0;">CM</div>
+          <div>
+            <div style="font-size:28px;font-weight:900;color:var(--gray-dark);">Christopher Matthew Hendarson</div>
+            <div style="font-size:24px;color:var(--gray-mid);margin-top:4px;">2306245592</div>
+            <div style="font-size:24px;color:var(--red);font-weight:700;margin-top:6px;text-transform:uppercase;letter-spacing:0.06em;">Anggota 3 — KM Process Prioritas</div>
+          </div>
+        </div>
+        <div class="card" style="display:flex;align-items:center;gap:28px;">
+          <div style="width:72px;height:72px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;flex-shrink:0;">DP</div>
+          <div>
+            <div style="font-size:28px;font-weight:900;color:var(--gray-dark);">Dhafin Putra Nugraha</div>
+            <div style="font-size:24px;color:var(--gray-mid);margin-top:4px;">2306221112</div>
+            <div style="font-size:24px;color:var(--red);font-weight:700;margin-top:6px;text-transform:uppercase;letter-spacing:0.06em;">Anggota 4 — KM Process Saat Ini</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">Fakultas Ilmu Komputer — Universitas Indonesia</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 03 — AGENDA
+════════════════════════════════════════════════════════════ -->
+<section data-label="03 Agenda">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">Knowledge Management Assessment</span>
+    </div>
+    <div class="content">
+      <div class="slide-title">Agenda</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;">
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div style="display:flex;align-items:flex-start;gap:20px;background:var(--gray-light);padding:24px 28px;border-radius:8px;border-left:6px solid var(--blue);">
+            <div style="width:52px;height:52px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;flex-shrink:0;">I</div>
+            <div>
+              <div style="font-size:26px;font-weight:900;color:var(--blue);">BAB I — Analisis Contingency Factor</div>
+              <div style="font-size:24px;color:var(--gray-mid);margin-top:6px;">Karakteristik Pengetahuan &amp; Karakteristik Tugas</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:20px;background:var(--gray-light);padding:24px 28px;border-radius:8px;border-left:6px solid var(--blue);">
+            <div style="width:52px;height:52px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;flex-shrink:0;">II</div>
+            <div>
+              <div style="font-size:26px;font-weight:900;color:var(--blue);">BAB II — Analisis Contingency Factor</div>
+              <div style="font-size:24px;color:var(--gray-mid);margin-top:6px;">Karakteristik Organisasi &amp; Lingkungan</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:20px;background:var(--gray-light);padding:24px 28px;border-radius:8px;border-left:6px solid var(--blue);">
+            <div style="width:52px;height:52px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;flex-shrink:0;">III</div>
+            <div>
+              <div style="font-size:26px;font-weight:900;color:var(--blue);">BAB III — Analisis KM Process Prioritas</div>
+              <div style="font-size:24px;color:var(--gray-mid);margin-top:6px;">Rekomendasi &amp; Prioritasi KM Process</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div style="display:flex;align-items:flex-start;gap:20px;background:var(--gray-light);padding:24px 28px;border-radius:8px;border-left:6px solid var(--red);">
+            <div style="width:52px;height:52px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;flex-shrink:0;">IV</div>
+            <div>
+              <div style="font-size:26px;font-weight:900;color:var(--red);">BAB IV — KM Process Saat Ini</div>
+              <div style="font-size:24px;color:var(--gray-mid);margin-top:6px;">Process + Mekanisme + Teknologi + Infrastructure</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:20px;background:var(--gray-light);padding:24px 28px;border-radius:8px;border-left:6px solid #9BBB59;">
+            <div style="width:52px;height:52px;background:#9BBB59;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;flex-shrink:0;">+</div>
+            <div>
+              <div style="font-size:26px;font-weight:900;color:#6a8f30;">Tabel Perbaikan TK1</div>
+              <div style="font-size:24px;color:var(--gray-mid);margin-top:6px;">Revisi &amp; Penyempurnaan dari TK1</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:20px;background:var(--gray-light);padding:24px 28px;border-radius:8px;border-left:6px solid #8064A2;">
+            <div style="width:52px;height:52px;background:#8064A2;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;flex-shrink:0;">+</div>
+            <div>
+              <div style="font-size:26px;font-weight:900;color:#5a4682;">Struktur &amp; Metode</div>
+              <div style="font-size:24px;color:var(--gray-mid);margin-top:6px;">Metodologi Penelitian &amp; Struktur Laporan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">Fakultas Ilmu Komputer — Universitas Indonesia</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 04 — BAB I DIVIDER
+════════════════════════════════════════════════════════════ -->
+<section data-label="04 BAB I Intro">
+  <div class="section-slide">
+    <img src="uploads/astra_logo.png" class="logo-corner" alt="Astra"/>
+    <div class="section-num">I</div>
+    <div class="inner">
+      <div class="bab-label">Bab I — Anggota 1: Farhan Adelio Prayata</div>
+      <div class="red-bar"></div>
+      <h2>Analisis<br/>Contingency Factor</h2>
+      <p>Karakteristik Pengetahuan &amp; Karakteristik Tugas di PT. Astra Otoparts — berdasarkan wawancara mendalam dengan narasumber divisi Sales dan HR Operational Support.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 05 — 1.1 Tacit vs Explicit
+════════════════════════════════════════════════════════════ -->
+<section data-label="05 Tacit vs Explicit">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB I — Karakteristik Pengetahuan</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">1.1.1 Tacit / Explicit</div>
+      <div class="slide-title">Karakteristik Pengetahuan</div>
+      <div class="two-col" style="gap:40px;">
+        <div class="card" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card-label">Explicit Knowledge</div>
+          <div class="card-title">Terdokumentasi &amp; Digital</div>
+          <ul class="blist">
+            <li><strong>VLC</strong> — materi digital + voice over + games + post-test</li>
+            <li><strong>CBT</strong> — ujian kompetensi berbasis online</li>
+            <li><strong>SOP</strong> — prosedur kerja terstandarisasi</li>
+            <li><strong>MOM</strong> — Minutes of Meeting tiap review bulanan</li>
+            <li><strong>Kurikulum training</strong> per level jabatan</li>
+            <li>Tersimpan di server divisi, otorisasi UU PDP</li>
+          </ul>
+        </div>
+        <div class="card red" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card-label" style="color:var(--blue);">Tacit Knowledge</div>
+          <div class="card-title" style="color:var(--gray-dark);">Melekat pada Individu</div>
+          <ul class="blist">
+            <li><strong>Keahlian teknis mekanik</strong> — harus diasah via praktik lapangan</li>
+            <li><strong>Kemampuan interpersonal</strong> dalam menghadapi pelanggan</li>
+            <li><strong>Analisis bisnis berbasis data</strong> — kepekaan kontekstual</li>
+            <li><strong>Pengalaman lintas divisi</strong> — misal: CBT dari kantor lain ke Astra</li>
+            <li>Difasilitasi via <strong>InovAstra</strong> (penghargaan ratusan juta)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="conclusion">
+        <span class="icon">→</span>
+        <span>Kesimpulan: Cenderung <strong>EXPLICIT</strong> — investasi besar dalam VLC, CBT, dan platform digital untuk mengkonversi pengetahuan tacit menjadi terdokumentasi dan mudah diakses.</span>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB I — Karakteristik Pengetahuan</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 06 — 1.1.2 Procedural vs Declarative
+════════════════════════════════════════════════════════════ -->
+<section data-label="06 Procedural vs Declarative">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB I — Karakteristik Pengetahuan</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">1.1.2 Procedural / Declarative</div>
+      <div class="slide-title">Karakteristik Pengetahuan</div>
+      <div class="two-col" style="gap:40px;">
+        <div class="card" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card-label">Declarative</div>
+          <div class="card-title">Pengetahuan Fakta &amp; Konsep</div>
+          <ul class="blist">
+            <li>Informasi produk: katalog spare parts, spesifikasi kendaraan</li>
+            <li><strong>Human Astra Value</strong> — 6 dimensi kompetensi</li>
+            <li>Regulasi &amp; kebijakan perusahaan (UU PDP)</li>
+            <li>Struktur organisasi &amp; tanggung jawab divisi</li>
+            <li style="color:var(--red);font-weight:700;">→ Dominan di level <strong>manajerial</strong></li>
+          </ul>
+        </div>
+        <div class="card" style="border-left-color:#F79646;display:flex;flex-direction:column;gap:16px;">
+          <div class="card-label" style="color:#c97600;">Procedural</div>
+          <div class="card-title">Tata Cara &amp; Langkah Kerja</div>
+          <ul class="blist">
+            <li>Tata cara <strong>pergantian oli &amp; perawatan kendaraan</strong></li>
+            <li>Proses rekrutmen: CBT → psikotes → wawancara → NEOP</li>
+            <li>Onboarding <strong>6 bulan</strong> dengan dual mentor</li>
+            <li>Alur pelaporan monthly review (MOM, due date)</li>
+            <li style="color:var(--red);font-weight:700;">→ Dominan di level <strong>operasional / mekanik</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="conclusion">
+        <span class="icon">→</span>
+        <span>Kesimpulan: <strong>KEDUANYA SEIMBANG</strong> — Procedural dominan di operasional lapangan; Declarative dominan di level manajerial untuk pengambilan keputusan strategis.</span>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB I — Karakteristik Pengetahuan</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 07 — 1.1.3 General vs Specific
+════════════════════════════════════════════════════════════ -->
+<section data-label="07 General vs Specific">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB I — Karakteristik Pengetahuan</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">1.1.3 General / Specific</div>
+      <div class="slide-title">Karakteristik Pengetahuan</div>
+      <div class="two-col" style="gap:40px;">
+        <div class="card" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card-label">General Knowledge</div>
+          <div class="card-title">Berlaku Lintas Divisi</div>
+          <ul class="blist">
+            <li><strong>Human Astra Value</strong> — berlaku di semua level &amp; divisi</li>
+            <li>Tema strategis tahunan: <em>"Grow through Digitalisation"</em></li>
+            <li>Kebijakan umum perusahaan</li>
+            <li>Disebarkan via <strong>morning talk, NEOP, VLC</strong> umum</li>
+          </ul>
+        </div>
+        <div class="card red" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card-label" style="color:var(--blue);">Specific Knowledge</div>
+          <div class="card-title" style="color:var(--gray-dark);">Sangat Kontekstual</div>
+          <ul class="blist">
+            <li><strong>Technically Specific:</strong> pengetahuan teknis mekanik per merk/tahun/tipe kendaraan — sangat mendalam, dikembangkan menjadi <em>mekanik dashboard</em> otomatis</li>
+            <li><strong>Contextually Specific:</strong> tiap divisi punya domain unik: Sales ≠ HR ≠ Finance ≠ Logistik</li>
+            <li>53 anak perusahaan, ribuan toko, kendaraan EV terus berkembang</li>
+          </ul>
+        </div>
+      </div>
+      <div class="conclusion">
+        <span class="icon">→</span>
+        <span>Kesimpulan: Cenderung <strong>SPECIFIC</strong> — pengetahuan teknis mekanik sangat mendalam per kendaraan; setiap divisi memiliki domain pengetahuan yang berbeda dan unik.</span>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB I — Karakteristik Pengetahuan</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 08 — 1.2.1 Task Uncertainty
+════════════════════════════════════════════════════════════ -->
+<section data-label="08 Task Uncertainty">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB I — Karakteristik Tugas</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">2.1.1 Task Uncertainty</div>
+      <div class="slide-title" style="display:flex;align-items:center;gap:28px;">
+        Karakteristik Tugas
+        <span style="background:#9BBB59;color:#fff;font-size:28px;font-weight:900;padding:8px 28px;border-radius:30px;text-transform:uppercase;letter-spacing:0.08em;">LOW</span>
+      </div>
+      <div class="two-col" style="gap:40px;margin-top:0;">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card-label">Mekanisme Terstruktur yang Mendukung Low Uncertainty</div>
+          <ul class="blist">
+            <li><strong>Monthly review berjenjang</strong> — dari team leader hingga director</li>
+            <li><strong>MOM diarsipkan</strong> beserta due date tindak lanjut</li>
+            <li><strong>SOP terupdate rutin</strong> oleh Training and Development</li>
+            <li><strong>Blueprint produk</strong> berbasis analisis kebutuhan &amp; urgensi</li>
+            <li><strong>KPI/GPI</strong> — mengukur pencapaian setiap karyawan</li>
+            <li><strong>Data-driven decision making</strong> — setiap keputusan berbasis data</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card-label">Elemen yang Meningkatkan Ketidakpastian</div>
+          <div class="card red" style="padding:24px 28px;">
+            <div style="font-size:24px;color:var(--gray-dark);line-height:1.55;">
+              <p style="margin-bottom:14px;">Terdapat variabilitas terbatas terutama di <strong>divisi Sales</strong>:</p>
+              <ul class="blist">
+                <li>Variasi perilaku pelanggan</li>
+                <li>Perubahan tren pasar otomotif</li>
+                <li>Adaptasi kendaraan EV yang terus berkembang</li>
+              </ul>
+              <p style="margin-top:14px;font-size:24px;color:var(--gray-mid);">→ Setiap produk baru membutuhkan asesmen kebutuhan pengembangan &amp; pembaruan materi pelatihan mekanik secara nasional</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="conclusion">
+        <span class="icon">→</span>
+        <span>Kesimpulan: <strong>LOW Task Uncertainty</strong> — proses bisnis inti bersifat terstruktur dan berulang; variabilitas terbatas hanya pada adaptasi teknologi baru.</span>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB I — Karakteristik Tugas</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 09 — 1.2.2 Task Interdependence
+════════════════════════════════════════════════════════════ -->
+<section data-label="09 Task Interdependence">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB I — Karakteristik Tugas</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">2.1.2 Task Interdependence</div>
+      <div class="slide-title" style="display:flex;align-items:center;gap:28px;">
+        Karakteristik Tugas
+        <span style="background:var(--red);color:#fff;font-size:28px;font-weight:900;padding:8px 28px;border-radius:30px;text-transform:uppercase;letter-spacing:0.08em;">HIGH</span>
+      </div>
+      <div class="three-col" style="margin-top:0;">
+        <div class="card" style="padding:24px 26px;">
+          <div class="card-label">Antar Divisi</div>
+          <ul class="blist" style="gap:10px;">
+            <li style="font-size:24px;"><strong>Sales ↔ Manufacturing</strong>: ketersediaan produk</li>
+            <li style="font-size:24px;"><strong>HR/Training ↔ semua divisi</strong>: kebutuhan pengembangan</li>
+            <li style="font-size:24px;"><strong>IT ↔ semua</strong>: VLC, CBT, dashboard</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:24px 26px;">
+          <div class="card-label">Hierarki Operasional</div>
+          <ul class="blist" style="gap:10px;">
+            <li style="font-size:24px;"><strong>Team Leader</strong> → 15–20 toko</li>
+            <li style="font-size:24px;"><strong>Supervisor</strong> → 7 Team Leader</li>
+            <li style="font-size:24px;"><strong>Dept Head</strong> → 250+ toko</li>
+            <li style="font-size:24px;">Monthly review berjenjang menciptakan ketergantungan erat</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:24px 26px;">
+          <div class="card-label">KM &amp; Mitra Eksternal</div>
+          <ul class="blist" style="gap:10px;">
+            <li style="font-size:24px;"><strong>VLC</strong>: butuh Training &amp; Dev + IT + operasional lapangan</li>
+            <li style="font-size:24px;"><strong>RTC</strong>: rotasi posisi berdampak posisi lain</li>
+            <li style="font-size:24px;">Mitra: <strong>Binus, Prasmul, NUS Singapura</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="conclusion">
+        <span class="icon">→</span>
+        <span>Kesimpulan: <strong>HIGH Task Interdependence</strong> — interdependensi tinggi antar divisi, hierarki, proses KM, dan mitra eksternal; knowledge harus dikomunikasikan aktif lintas unit.</span>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB I — Karakteristik Tugas</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 10 — Tabel Ringkasan BAB I
+════════════════════════════════════════════════════════════ -->
+<section data-label="10 Tabel Ringkasan BAB I">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB I — Ringkasan</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">Tabel 1.1</div>
+      <div class="slide-title">Ringkasan Karakteristik Pengetahuan &amp; Tugas</div>
+      <table class="km-table" style="font-size:24px;">
+        <thead>
+          <tr>
+            <th style="width:220px;">Dimensi</th>
+            <th style="width:260px;">Karakteristik</th>
+            <th>Justifikasi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tacit / Explicit</strong></td>
+            <td><span class="badge badge-high">Cenderung Explicit</span></td>
+            <td>VLC, CBT, SOP, MOM, kurikulum training digital. Budaya fleksibel: guidelines tersedia, pengalaman difasilitasi via InovAstra.</td>
+          </tr>
+          <tr>
+            <td><strong>Procedural / Declarative</strong></td>
+            <td><span class="badge" style="background:#8064A2;color:#fff;">Keduanya Seimbang</span></td>
+            <td>Procedural dominan di mekanik/operasional (service kendaraan, onboarding). Declarative dominan di level manajerial (HAV, kebijakan).</td>
+          </tr>
+          <tr>
+            <td><strong>General / Specific</strong></td>
+            <td><span class="badge badge-high">Cenderung Specific</span></td>
+            <td>Teknis mekanik per kendaraan sangat spesifik. Tiap divisi punya domain unik. Pengetahuan general (HAV, strategi) berlaku lintas divisi.</td>
+          </tr>
+          <tr>
+            <td><strong>Task Uncertainty</strong></td>
+            <td><span class="badge badge-low">Low</span></td>
+            <td>Proses bisnis terstruktur: monthly review berjenjang, SOP, KPI/GPI, blueprint produk, data-driven decision making.</td>
+          </tr>
+          <tr>
+            <td><strong>Task Interdependence</strong></td>
+            <td><span class="badge badge-prio">High</span></td>
+            <td>Interdependensi tinggi antar divisi (Sales-Manufacturing-HR-IT), hierarki (TL → Supervisor → DH), proses KM, dan mitra eksternal.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">Tabel 1.1 — PT. Astra Otoparts</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 11 — BAB II DIVIDER
+════════════════════════════════════════════════════════════ -->
+<section data-label="11 BAB II Intro">
+  <div class="section-slide">
+    <img src="uploads/astra_logo.png" class="logo-corner" alt="Astra"/>
+    <div class="section-num">II</div>
+    <div class="inner">
+      <div class="bab-label">Bab II — Anggota 2: Muhammad Fadhlan Arradhi</div>
+      <div class="red-bar"></div>
+      <h2>Analisis<br/>Contingency Factor</h2>
+      <p>Karakteristik Organisasi &amp; Lingkungan — struktur hierarki, budaya, infrastruktur teknologi, dan ketidakpastian lingkungan PT. Astra Otoparts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 12 — 2.1 Struktur Organisasi
+════════════════════════════════════════════════════════════ -->
+<section data-label="12 Struktur Organisasi">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB II — Karakteristik Organisasi</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">2.1.1 Struktur Organisasi</div>
+      <div class="slide-title">Hierarki Vertikal</div>
+      <div class="two-col" style="gap:40px;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <!-- hierarchy chain -->
+          <div style="background:var(--blue);color:#fff;padding:10px 18px;border-radius:8px;font-size:24px;font-weight:700;text-align:center;">Director</div>
+          <div style="text-align:center;color:var(--gray-mid);font-size:24px;">↓</div>
+          <div style="background:#1565C0;color:#fff;padding:10px 18px;border-radius:8px;font-size:24px;font-weight:600;text-align:center;">Assistant Director → General Manager</div>
+          <div style="text-align:center;color:var(--gray-mid);font-size:24px;">↓</div>
+          <div style="background:#1976D2;color:#fff;padding:10px 18px;border-radius:8px;font-size:24px;font-weight:600;text-align:center;">Department Head (250+ toko)</div>
+          <div style="text-align:center;color:var(--gray-mid);font-size:24px;">↓</div>
+          <div style="background:#1E88E5;color:#fff;padding:10px 18px;border-radius:8px;font-size:24px;font-weight:600;text-align:center;">Supervisor (7 Team Leader)</div>
+          <div style="text-align:center;color:var(--gray-mid);font-size:24px;">↓</div>
+          <div style="background:#42A5F5;color:#fff;padding:10px 18px;border-radius:8px;font-size:24px;font-weight:600;text-align:center;">Team Leader (15–20 toko)</div>
+          <div style="text-align:center;color:var(--gray-mid);font-size:24px;">↓</div>
+          <div style="background:#90CAF9;color:#1A1A2E;padding:10px 18px;border-radius:8px;font-size:24px;font-weight:600;text-align:center;">Operator Toko / Mekanik</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="card" style="padding:24px;">
+            <div class="card-label">Skala Operasi</div>
+            <ul class="blist">
+              <li><strong>53 anak perusahaan</strong> manufaktur</li>
+              <li>Ribuan titik layanan nasional: Shop &amp; Drive, Astra Auto Service, Moto Quick</li>
+              <li>Sistem distribusi kebijakan <strong>top-down</strong> yang sistematis</li>
+            </ul>
+          </div>
+          <div class="card red" style="padding:24px;">
+            <div class="card-label" style="color:var(--blue);">Implikasi KM</div>
+            <ul class="blist">
+              <li>Tacit knowledge mekanik di lapangan membutuhkan <strong>mekanisme khusus capture</strong></li>
+              <li>Monthly review (PIKA) → MOM → <strong>organizational learning terpusat</strong></li>
+              <li>CBT dari divisi Sales diadopsi seluruh anak perusahaan → <strong>cross-functional sharing</strong></li>
+              <li>RTC &amp; job assignment mendukung pembelajaran lintas divisi</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB II — Karakteristik Organisasi</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 13 — 2.1.2 Budaya Organisasi
+════════════════════════════════════════════════════════════ -->
+<section data-label="13 Budaya Organisasi">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB II — Karakteristik Organisasi</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">2.1.2 Budaya Organisasi</div>
+      <div class="slide-title">Budaya Kondusif untuk Knowledge Sharing</div>
+      <div class="two-col" style="gap:40px;">
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="card" style="padding:24px;">
+            <div class="card-label">Filosofi Inti</div>
+            <p style="font-size:24px;line-height:1.55;color:var(--gray-dark);">"<strong>Knowledge dihargai seperti menghargai manusia</strong>" — bukan sekadar aset finansial. Terdapat guidelines yang harus diikuti, namun pengalaman &amp; inovasi individu tetap dihargai.</p>
+          </div>
+          <div class="card" style="padding:24px;">
+            <div class="card-label">Mekanisme Formal</div>
+            <ul class="blist">
+              <li><strong>Learning Talk</strong> setiap Rabu</li>
+              <li><strong>Sharing session</strong> 3× per bulan</li>
+              <li><strong>NEOP</strong> — onboarding 6 bulan dengan dual mentor (HR + user)</li>
+            </ul>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="card red" style="padding:24px;">
+            <div class="card-label" style="color:var(--blue);">Mekanisme Informal</div>
+            <ul class="blist">
+              <li><strong>Open office layout</strong> &amp; area kolaborasi</li>
+              <li>Diskusi informal mendorong natural knowledge exchange</li>
+              <li>Budaya "fleksibel" — pengalaman individu dihargai dan dibagikan</li>
+            </ul>
+          </div>
+          <div style="background:var(--blue);color:#fff;padding:28px 32px;border-radius:8px;">
+            <div style="font-size:24px;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">InovAstra</div>
+            <div style="font-size:26px;font-weight:700;line-height:1.4;">Inovasi terbaik mendapat penghargaan <span style="color:#FFD700;">ratusan juta rupiah</span> &amp; disebarkan sebagai best practice ke seluruh grup Astra.</div>
+            <div style="font-size:24px;color:rgba(255,255,255,0.7);margin-top:10px;">→ Mendorong knowledge creation natural di seluruh organisasi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB II — Karakteristik Organisasi</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 14 — 2.1.3 Infrastruktur Teknologi
+════════════════════════════════════════════════════════════ -->
+<section data-label="14 Infrastruktur Teknologi">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB II — Karakteristik Organisasi</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">2.1.3 Sumber Daya &amp; Infrastruktur Teknologi</div>
+      <div class="slide-title">IT Maturity Level 3–4</div>
+      <div class="three-col" style="margin-top:0;">
+        <div class="card" style="padding:24px 26px;">
+          <div class="card-label">Reach</div>
+          <div class="card-title" style="font-size:24px;">Jangkauan Nasional</div>
+          <ul class="blist" style="gap:10px;">
+            <li style="font-size:24px;"><strong>VPN</strong> memungkinkan akses dari seluruh Indonesia</li>
+            <li style="font-size:24px;"><strong>MS Teams</strong> untuk koordinasi nasional</li>
+            <li style="font-size:24px;"><strong>VLC</strong> — diakses ribuan mekanik di seluruh jaringan</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:24px 26px;">
+          <div class="card-label">Richness</div>
+          <div class="card-title" style="font-size:24px;">Konten Multimedia</div>
+          <ul class="blist" style="gap:10px;">
+            <li style="font-size:24px;"><strong>VLC</strong>: animasi, games, voice-over, post-test interaktif</li>
+            <li style="font-size:24px;"><strong>CBT</strong>: ujian kompetensi seragam pionir di Grup Astra</li>
+            <li style="font-size:24px;">Dashboard manajemen <strong>real-time</strong> ratusan toko</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:24px 26px;">
+          <div class="card-label">Aggregation</div>
+          <div class="card-title" style="font-size:24px;">Sentralisasi &amp; Tantangan</div>
+          <ul class="blist" style="gap:10px;">
+            <li style="font-size:24px;">Setiap anak perusahaan punya <strong>dedicated server</strong> sendiri</li>
+            <li style="font-size:24px;">Potensi <strong>silo knowledge</strong> antar anak perusahaan</li>
+            <li style="font-size:24px;">Mitra premium: <strong>NUS, INSEAD, Prasetiya Mulya</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="conclusion" style="background:var(--gray-dark);">
+        <span class="icon">⚠</span>
+        <span>Tantangan: <strong>Generational gap</strong> dalam adopsi teknologi — baby boomers (offline) vs. millennial digital natives. Astra merespons dengan hybrid approach: VLC + open workspace informal.</span>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB II — Karakteristik Organisasi</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 15 — 2.2 Environment: Technological Change
+════════════════════════════════════════════════════════════ -->
+<section data-label="15 Environment: Technological Change">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB II — Lingkungan (Environment)</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">2.2.1 Technological Change</div>
+      <div class="slide-title">Disruption Industri Otomotif</div>
+      <div class="two-col" style="gap:40px;">
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="card" style="padding:24px;">
+            <div class="card-label">Perubahan Teknologi Kendaraan</div>
+            <ul class="blist">
+              <li>Shift dari <strong>ICE → Electric Vehicle (EV)</strong></li>
+              <li><strong>ADAS</strong>, hybrid vehicles, connected car technology</li>
+              <li>Mekanik harus terus diperbarui pengetahuannya</li>
+              <li>Risiko: layanan salah, reputasi turun, customer satisfaction menurun</li>
+            </ul>
+          </div>
+          <div class="card red" style="padding:24px;">
+            <div class="card-label" style="color:var(--blue);">Respons Astra</div>
+            <ul class="blist">
+              <li>Tema tahunan: <em>"<strong>Grow through Digitalisation</strong>"</em></li>
+              <li>VLC menggantikan roadshow fisik</li>
+              <li>AI-based parts recommendation system (dalam pengembangan)</li>
+              <li>Hybrid approach: digital + traditional untuk bridging generasi</li>
+            </ul>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:stretch;">
+          <div style="background:var(--blue);color:#fff;padding:40px 36px;border-radius:8px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;">
+            <div style="font-size:24px;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.1em;">Kutipan Narasumber</div>
+            <blockquote style="font-size:26px;font-style:italic;line-height:1.55;border-left:4px solid var(--red);padding-left:20px;color:rgba(255,255,255,0.9);">"Perubahan teknologi kendaraan terjadi sangat cepat. Mekanik harus terus diperbarui pengetahuannya agar dapat melayani berbagai jenis kendaraan terbaru dengan tepat."</blockquote>
+            <div style="font-size:24px;color:rgba(255,255,255,0.6);">— Narasumber, Divisi Sales PT. Astra Otoparts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB II — Lingkungan (Environment)</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 16 — 2.2.2-3 Market Dynamics & Regulatory
+════════════════════════════════════════════════════════════ -->
+<section data-label="16 Market Dynamics & Regulatory">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB II — Lingkungan (Environment)</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">2.2.2–2.2.3 Market Dynamics &amp; Regulatory Environment</div>
+      <div class="slide-title">Lingkungan Bisnis yang Kompleks</div>
+      <div class="two-col" style="gap:40px;">
+        <div class="card" style="padding:28px;">
+          <div class="card-label">Market Dynamics</div>
+          <div class="card-title" style="font-size:26px;">3 Segmen Pasar</div>
+          <ul class="blist">
+            <li><strong>OEM</strong> — pasokan langsung ke Honda, Toyota, Daihatsu</li>
+            <li><strong>Aftermarket domestik</strong> — konsumen suku cadang pengganti</li>
+            <li><strong>Ekspor internasional</strong></li>
+          </ul>
+          <div style="margin-top:16px;padding:14px;background:var(--blue-light);border-radius:6px;font-size:24px;color:var(--gray-dark);line-height:1.45;">
+            Demand variability tinggi: seasonal (Lebaran), event-driven, geographical (motor vs. mobil). Kompetisi intensif mendorong <strong>fast knowledge discovery</strong> &amp; continuous innovation.
+          </div>
+        </div>
+        <div class="card red" style="padding:28px;">
+          <div class="card-label" style="color:var(--blue);">Regulatory Environment</div>
+          <div class="card-title" style="font-size:26px;color:var(--gray-dark);">UU PDP &amp; Standar Industri</div>
+          <ul class="blist">
+            <li>Emission standards (Euro 4), safety standards, TKDN</li>
+            <li><strong>UU PDP (Oktober 2024)</strong> — trade-off signifikan untuk KM</li>
+            <li>Otorisasi berlapis untuk akses data</li>
+            <li>VPN required untuk akses luar kantor</li>
+          </ul>
+          <div style="margin-top:16px;padding:14px;background:#fff3f3;border-radius:6px;font-size:24px;color:var(--gray-dark);line-height:1.45;">
+            <strong>Dampak KM:</strong> regulatory burden mengencangkan kontrol &amp; membuat knowledge sharing lebih kompleks — namun Astra sudah implement monthly review, SOP, &amp; database governance yang mature.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB II — Lingkungan (Environment)</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 17 — BAB III DIVIDER
+════════════════════════════════════════════════════════════ -->
+<section data-label="17 BAB III Intro">
+  <div class="section-slide">
+    <img src="uploads/astra_logo.png" class="logo-corner" alt="Astra"/>
+    <div class="section-num">III</div>
+    <div class="inner">
+      <div class="bab-label">Bab III — Anggota 3: Christopher Matthew Hendarson</div>
+      <div class="red-bar"></div>
+      <h2>Analisis KM Process<br/>Prioritas</h2>
+      <p>Pemetaan 8 proses KM berdasarkan profil contingency factor Astra Otoparts — kerangka Becerra-Fernandez &amp; Sabherwal (2010).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 18 — Tabel Prioritas KM Process
+════════════════════════════════════════════════════════════ -->
+<section data-label="18 Tabel Prioritas KM Process">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB III — KM Process Prioritas</span>
+    </div>
+    <div class="content" style="padding-top:24px;gap:10px;">
+      <div style="display:flex;align-items:baseline;gap:24px;">
+        <div class="section-tag" style="margin-bottom:0;">Tabel 3.2</div>
+        <div class="slide-title" style="font-size:40px;">Prioritas KM Process — PT. Astra Otoparts</div>
+      </div>
+      <div style="font-size:24px;color:var(--gray-mid);">Scoring: Yes=1 poin, OK=0,5 poin, No=0 poin — kerangka Becerra-Fernandez &amp; Sabherwal (2010)</div>
+      <table class="km-table" style="font-size:24px;">
+        <thead>
+          <tr>
+            <th style="width:60px;padding:10px 14px;">Prio</th>
+            <th style="width:210px;padding:10px 14px;">KM Process</th>
+            <th style="width:220px;padding:10px 14px;">Kategori</th>
+            <th style="width:115px;padding:10px 14px;">Level</th>
+            <th style="padding:10px 14px;">Contoh di Astra Otoparts</th>
+          </tr>
+        </thead>
+        <tbody style="font-size:24px;">
+          <tr><td style="padding:8px 14px;"><strong style="color:var(--red);">1</strong></td><td style="padding:8px 14px;"><strong>Combination</strong></td><td style="padding:8px 14px;">Knowledge Discovery</td><td style="padding:8px 14px;"><span class="badge badge-high" style="font-size:20px;">Tinggi</span></td><td style="padding:8px 14px;">InovAstra, monthly review PIKA, VLC konversi lintas divisi</td></tr>
+          <tr><td style="padding:8px 14px;"><strong style="color:var(--red);">2</strong></td><td style="padding:8px 14px;"><strong>Exchange</strong></td><td style="padding:8px 14px;">Knowledge Sharing</td><td style="padding:8px 14px;"><span class="badge badge-high" style="font-size:20px;">Tinggi</span></td><td style="padding:8px 14px;">VLC, CBT, MS Teams, morning talk, pertukaran MOM &amp; SOP</td></tr>
+          <tr><td style="padding:8px 14px;"><strong style="color:var(--red);">3</strong></td><td style="padding:8px 14px;"><strong>Routines</strong></td><td style="padding:8px 14px;">Knowledge Application</td><td style="padding:8px 14px;"><span class="badge badge-high" style="font-size:20px;">Tinggi</span></td><td style="padding:8px 14px;">SOP teknis mekanik, NEOP onboarding, monthly review berjenjang</td></tr>
+          <tr><td style="padding:8px 14px;">4</td><td style="padding:8px 14px;">Internalization</td><td style="padding:8px 14px;">Knowledge Capturing</td><td style="padding:8px 14px;"><span class="badge badge-med" style="font-size:20px;">Sedang</span></td><td style="padding:8px 14px;">Kurikulum per level jabatan, mentoring NEOP, VLC mandiri</td></tr>
+          <tr><td style="padding:8px 14px;">5</td><td style="padding:8px 14px;">Externalization</td><td style="padding:8px 14px;">Knowledge Capturing</td><td style="padding:8px 14px;"><span class="badge badge-med" style="font-size:20px;">Sedang</span></td><td style="padding:8px 14px;">Dokumentasi MOM, video tutorial VLC, konversi keahlian mekanik</td></tr>
+          <tr><td style="padding:8px 14px;">6</td><td style="padding:8px 14px;">Socialization (Discovery)</td><td style="padding:8px 14px;">Knowledge Discovery</td><td style="padding:8px 14px;"><span class="badge badge-low" style="font-size:20px;">Rendah</span></td><td style="padding:8px 14px;">InovAstra brainstorming, diskusi informal open workspace</td></tr>
+          <tr><td style="padding:8px 14px;">7</td><td style="padding:8px 14px;">Direction</td><td style="padding:8px 14px;">Knowledge Application</td><td style="padding:8px 14px;"><span class="badge badge-low" style="font-size:20px;">Rendah</span></td><td style="padding:8px 14px;">Rantai komando TL→Supervisor→Dept Head, RTC rotasi</td></tr>
+          <tr><td style="padding:8px 14px;">8</td><td style="padding:8px 14px;">Socialization (Sharing)</td><td style="padding:8px 14px;">Knowledge Sharing</td><td style="padding:8px 14px;"><span class="badge badge-low" style="font-size:20px;">Rendah</span></td><td style="padding:8px 14px;">Morning talk, sharing session 3×/bulan, open office</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB III — KM Process Prioritas</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 19 — Prioritas 1: Combination
+════════════════════════════════════════════════════════════ -->
+<section data-label="19 Prioritas 1 Combination">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB III — KM Process Prioritas</span>
+    </div>
+    <div class="content">
+      <div style="display:flex;align-items:center;gap:20px;">
+        <span style="background:var(--red);color:#fff;font-size:24px;font-weight:900;padding:8px 20px;border-radius:24px;">PRIORITAS 1</span>
+        <div class="section-tag" style="margin-bottom:0;">Knowledge Discovery • Skor 4,5</div>
+      </div>
+      <div class="slide-title">Combination</div>
+      <div class="two-col" style="gap:40px;">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <p class="body-text" style="font-size:24px;">Konversi pengetahuan <strong>explicit → explicit</strong> yang lebih terstruktur &amp; terintegrasi.</p>
+          <div class="card" style="padding:24px;">
+            <div class="card-label">Mengapa Prioritas Tertinggi?</div>
+            <ul class="blist">
+              <li><strong>Task uncertainty rendah</strong> — kondisi ideal untuk Combination</li>
+              <li><strong>Task interdependence tinggi</strong> — butuh integrasi knowledge lintas unit</li>
+              <li><strong>Pengetahuan dominan explicit</strong></li>
+              <li><strong>Environmental uncertainty tinggi</strong> — perubahan teknologi otomotif cepat</li>
+            </ul>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card-label" style="font-size:24px;">Contoh Nyata di Astra Otoparts</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="background:var(--blue-light);border-radius:8px;padding:18px 22px;border-left:5px solid var(--blue);">
+              <div style="font-size:24px;font-weight:700;color:var(--blue);margin-bottom:4px;">InovAstra</div>
+              <div style="font-size:24px;color:var(--gray-dark);">Inovasi dari satu divisi → dikompetisikan → disebarluaskan ke seluruh grup sebagai best practice</div>
+            </div>
+            <div style="background:var(--blue-light);border-radius:8px;padding:18px 22px;border-left:5px solid var(--blue);">
+              <div style="font-size:24px;font-weight:700;color:var(--blue);margin-bottom:4px;">CBT dari Sales → Seluruh Anak Perusahaan</div>
+              <div style="font-size:24px;color:var(--gray-dark);">Sistem CBT yang lahir di divisi Sales diadopsi oleh semua anak perusahaan Astra</div>
+            </div>
+            <div style="background:var(--blue-light);border-radius:8px;padding:18px 22px;border-left:5px solid var(--blue);">
+              <div style="font-size:24px;font-weight:700;color:var(--blue);margin-bottom:4px;">Monthly Review (PIKA) → MOM Database</div>
+              <div style="font-size:24px;color:var(--gray-dark);">MOM didokumentasikan &amp; disimpan di database terpusat sebagai organizational learning</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB III — KM Process Prioritas</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 20 — Prioritas 2 & 3
+════════════════════════════════════════════════════════════ -->
+<section data-label="20 Prioritas 2-3 Exchange Routines">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB III — KM Process Prioritas</span>
+    </div>
+    <div class="content" style="gap:24px;">
+      <div class="slide-title" style="font-size:44px;">Prioritas 2 &amp; 3 — Exchange &amp; Routines</div>
+      <div class="two-col" style="gap:36px;">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <span style="background:var(--blue);color:#fff;font-size:24px;font-weight:900;padding:6px 18px;border-radius:20px;">PRIORITAS 2</span>
+            <span style="font-size:24px;font-weight:700;color:var(--blue);">Exchange — Knowledge Sharing (Skor 4,0)</span>
+          </div>
+          <p style="font-size:24px;color:var(--gray-mid);">Berbagi pengetahuan explicit antar individu/unit <em>tanpa mengubah bentuknya</em>.</p>
+          <div class="card" style="padding:22px;">
+            <div class="card-label">Contoh di Astra</div>
+            <ul class="blist" style="gap:10px;">
+              <li style="font-size:24px;"><strong>VLC</strong> — ribuan mekanik akses materi yang sama secara simultan</li>
+              <li style="font-size:24px;"><strong>MS Teams</strong> — koordinasi nasional, morning talk, sharing 3×/bulan</li>
+              <li style="font-size:24px;"><strong>CBT</strong> — soal ujian seragam untuk seluruh karyawan</li>
+              <li style="font-size:24px;">Pertukaran <strong>SOP, MOM, kurikulum</strong> melalui server terpusat</li>
+            </ul>
+          </div>
+          <div style="padding:14px 20px;background:var(--blue-light);border-radius:6px;font-size:24px;color:var(--blue);font-weight:600;">
+            Sesuai karena: interdependence tinggi + pengetahuan dominan explicit + organisasi berukuran besar
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <span style="background:#F79646;color:#fff;font-size:24px;font-weight:900;padding:6px 18px;border-radius:20px;">PRIORITAS 3</span>
+            <span style="font-size:24px;font-weight:700;color:#c97600;">Routines — Knowledge Application (Skor 4,0)</span>
+          </div>
+          <p style="font-size:24px;color:var(--gray-mid);">Penerapan pengetahuan melalui prosedur &amp; rutinitas yang terinstitusionalisasi.</p>
+          <div class="card" style="border-left-color:#F79646;padding:22px;">
+            <div class="card-label" style="color:#c97600;">Contoh di Astra</div>
+            <ul class="blist" style="gap:10px;">
+              <li style="font-size:24px;"><strong>SOP teknis mekanik</strong> — per jenis layanan kendaraan</li>
+              <li style="font-size:24px;"><strong>NEOP</strong> — onboarding 6 bulan, dual mentoring, terstruktur</li>
+              <li style="font-size:24px;"><strong>Monthly review</strong> berjenjang TL → Director</li>
+              <li style="font-size:24px;"><strong>Learning Talk</strong> setiap Rabu — rutinitas knowledge sharing</li>
+            </ul>
+          </div>
+          <div style="padding:14px 20px;background:#fff3e0;border-radius:6px;font-size:24px;color:#c97600;font-weight:600;">
+            Tepat untuk organisasi besar dengan low task uncertainty — rutinitas dapat dikonsistensikan
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB III — KM Process Prioritas</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 21 — Prioritasi Berdasarkan Masalah
+════════════════════════════════════════════════════════════ -->
+<section data-label="21 Prioritasi Berdasarkan Masalah">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB III — KM Process Prioritas</span>
+    </div>
+    <div class="content" style="gap:20px;">
+      <div class="section-tag">3.2 Prioritasi Berdasarkan Masalah Organisasi</div>
+      <div class="slide-title" style="font-size:44px;">Tabel 3.3 — Problem-Based KM Prioritization</div>
+      <table class="km-table" style="font-size:24px;">
+        <thead>
+          <tr>
+            <th style="width:340px;">Masalah KM</th>
+            <th style="width:280px;">Dampak</th>
+            <th style="width:280px;">KM Process</th>
+            <th style="width:120px;">Prioritas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Risiko kehilangan knowledge dari <strong>key person</strong> saat rotasi/pensiun</td>
+            <td>Pengetahuan kritis hilang saat individu pindah atau keluar</td>
+            <td><strong>Externalization</strong></td>
+            <td><span class="badge badge-prio">Tinggi</span></td>
+          </tr>
+          <tr>
+            <td>Perubahan teknologi otomotif cepat (<strong>EV, ADAS, Hybrid</strong>)</td>
+            <td>Pengetahuan teknis mekanik harus terus diperbarui secara nasional</td>
+            <td><strong>Combination + Internalization</strong></td>
+            <td><span class="badge badge-prio">Tinggi</span></td>
+          </tr>
+          <tr>
+            <td>Perbedaan kecepatan adopsi teknologi <strong>antar generasi</strong></td>
+            <td>Gap KM antara digital-native dan karyawan senior</td>
+            <td><strong>Socialization + Routines</strong></td>
+            <td><span class="badge badge-med">Sedang</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="conclusion" style="margin-top:8px;">
+        <span class="icon">→</span>
+        <span><strong>Combination &amp; Exchange</strong> konsisten muncul sebagai prioritas tertinggi dari kedua pendekatan — mengonfirmasi pentingnya Knowledge Discovery &amp; Sharing untuk Astra Otoparts.</span>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB III — KM Process Prioritas</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 22 — Sintesis
+════════════════════════════════════════════════════════════ -->
+<section data-label="22 Sintesis">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB III — Sintesis</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">3.3 Sintesis Prioritas KM Process</div>
+      <div class="slide-title" style="font-size:46px;">3 Temuan Utama</div>
+      <div class="three-col" style="margin-top:0;">
+        <div style="background:var(--blue);color:#fff;border-radius:10px;padding:32px 28px;display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:56px;font-weight:900;color:rgba(255,255,255,0.25);line-height:1;">01</div>
+          <div style="font-size:24px;font-weight:900;color:#fff;line-height:1.2;">Knowledge Sharing untuk Ribuan Titik Layanan</div>
+          <div style="font-size:24px;color:rgba(255,255,255,0.8);line-height:1.5;">Tanpa Exchange &amp; Combination yang terstruktur, knowledge akan terfragmentasi dan menghambat konsistensi layanan di seluruh jaringan.</div>
+        </div>
+        <div style="background:var(--red);color:#fff;border-radius:10px;padding:32px 28px;display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:56px;font-weight:900;color:rgba(255,255,255,0.25);line-height:1;">02</div>
+          <div style="font-size:24px;font-weight:900;color:#fff;line-height:1.2;">Routines Kritis di Level Operasional Mekanik</div>
+          <div style="font-size:24px;color:rgba(255,255,255,0.85);line-height:1.5;">Mekanik perlu mengaplikasikan pengetahuan teknis secara konsisten dan benar di setiap interaksi pelanggan di ribuan toko.</div>
+        </div>
+        <div style="background:var(--gray-dark);color:#fff;border-radius:10px;padding:32px 28px;display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:56px;font-weight:900;color:rgba(255,255,255,0.15);line-height:1;">03</div>
+          <div style="font-size:24px;font-weight:900;color:#fff;line-height:1.2;">Internalization &amp; Externalization sebagai Fondasi Jangka Panjang</div>
+          <div style="font-size:24px;color:rgba(255,255,255,0.75);line-height:1.5;">Konversi tacit knowledge mekanik ke format yang dapat dipelajari karyawan baru adalah tantangan berkelanjutan yang harus dijawab via VLC &amp; mentoring.</div>
+        </div>
+      </div>
+      <div style="background:var(--blue-light);border-left:6px solid var(--blue);padding:22px 28px;border-radius:0 8px 8px 0;font-size:24px;color:var(--gray-dark);line-height:1.5;">
+        Sejalan dengan visi Astra: menjadi <strong>supplier komponen otomotif kelas dunia</strong> dengan kemampuan engineering yang handal — pengelolaan knowledge yang baik adalah fondasi tak tergantikan untuk inovasi &amp; konsistensi layanan nasional.
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB III — Sintesis Prioritas KM</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 23 — BAB IV DIVIDER
+════════════════════════════════════════════════════════════ -->
+<section data-label="23 BAB IV Intro">
+  <div class="section-slide" style="background:#1a1a2e;">
+    <img src="uploads/astra_logo.png" class="logo-corner" alt="Astra"/>
+    <div class="section-num" style="color:rgba(255,255,255,0.04);">IV</div>
+    <div class="inner">
+      <div class="bab-label">Bab IV — Anggota 4 (ANDA): Dhafin Putra Nugraha</div>
+      <div class="red-bar"></div>
+      <h2>KM Process<br/>Saat Ini</h2>
+      <p>Process + Mekanisme + Teknologi + Infrastructure — analisis kondisi aktual implementasi KM di PT. Astra Otoparts.</p>
+      <div style="display:inline-flex;align-items:center;gap:12px;background:#FFD700;color:#1A1A2E;padding:12px 28px;border-radius:30px;font-size:24px;font-weight:900;text-transform:uppercase;letter-spacing:0.08em;margin-top:32px;">
+        ⚡ Dalam Pengerjaan
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 24 — BAB IV PLACEHOLDER
+════════════════════════════════════════════════════════════ -->
+<section data-label="24 KM Process Saat Ini">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">BAB IV — KM Process Saat Ini</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">4.1 KM Process Saat Ini</div>
+      <div class="slide-title">Process + Mekanisme + Teknologi + Infrastructure</div>
+      <div class="placeholder-content">
+        <div class="placeholder-box">
+          <div class="tag">Dalam Pengerjaan — Anggota 4</div>
+          <div class="ph-icon">📋</div>
+          <h3>Konten BAB IV Belum Tersedia</h3>
+          <p>Bagian ini akan diisi oleh <strong>Dhafin Putra Nugraha (2306221112)</strong> mencakup:<br/>
+          Process KM aktual · Mekanisme yang berjalan · Platform &amp; Teknologi · Infrastruktur yang digunakan</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">BAB IV — KM Process Saat Ini</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 25 — TABEL PERBAIKAN TK1 PLACEHOLDER
+════════════════════════════════════════════════════════════ -->
+<section data-label="25 Tabel Perbaikan TK1">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">Tabel Perbaikan TK1</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">Semua Anggota</div>
+      <div class="slide-title">Tabel Perbaikan TK1</div>
+      <div class="placeholder-content">
+        <div class="placeholder-box">
+          <div class="tag">Dalam Pengerjaan — Semua Anggota</div>
+          <div class="ph-icon">📝</div>
+          <h3>Tabel Revisi &amp; Penyempurnaan TK1</h3>
+          <p>Bagian ini akan mencakup perbaikan, revisi, dan penyempurnaan yang dilakukan terhadap Tugas Kelompok 1 berdasarkan feedback dosen dan diskusi kelompok.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">Tabel Perbaikan TK1</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 26 — STRUKTUR & METODE PLACEHOLDER
+════════════════════════════════════════════════════════════ -->
+<section data-label="26 Struktur dan Metode">
+  <div class="slide-inner">
+    <div class="factory-bg"></div>
+    <div class="header-bar">
+      <img src="uploads/astra_logo.png" class="logo" alt="Astra Otoparts"/>
+      <span class="course-tag">Struktur &amp; Metode</span>
+    </div>
+    <div class="content">
+      <div class="section-tag">Semua Anggota</div>
+      <div class="slide-title">Struktur &amp; Metode Penelitian</div>
+      <div class="placeholder-content">
+        <div class="placeholder-box">
+          <div class="tag">Dalam Pengerjaan — Semua Anggota</div>
+          <div class="ph-icon">🔬</div>
+          <h3>Metodologi &amp; Struktur Laporan</h3>
+          <p>Bagian ini akan mencakup metodologi penelitian, metode pengumpulan data (wawancara mendalam), dan struktur keseluruhan laporan TK2.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="footer-text">Struktur &amp; Metode</span>
+      <span class="footer-right">TK2 — KM Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 27 — THANK YOU
+════════════════════════════════════════════════════════════ -->
+<section data-label="27 Thank You">
+  <div style="width:1920px;height:1080px;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+    <div class="factory-bg" style="opacity:0.08;"></div>
+    <div style="position:absolute;top:0;left:0;width:500px;height:300px;background:var(--red);clip-path:polygon(0 0,100% 0,0 100%);opacity:0.7;"></div>
+    <div style="position:absolute;bottom:0;right:0;width:500px;height:300px;background:var(--red);clip-path:polygon(100% 0,100% 100%,0 100%);opacity:0.7;"></div>
+    <div style="position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px;">
+      <img src="uploads/astra_logo.png" style="height:72px;filter:brightness(0) invert(1);opacity:0.9;" alt="Astra Otoparts"/>
+      <div style="width:80px;height:6px;background:var(--red);border-radius:3px;"></div>
+      <h1 style="font-size:96px;font-weight:900;color:#fff;letter-spacing:0.02em;">Terima Kasih</h1>
+      <p style="font-size:32px;color:rgba(255,255,255,0.7);max-width:900px;line-height:1.5;">Presentasi Tugas Kelompok 2 — Knowledge Management Assessment<br/>PT. Astra Otoparts</p>
+      <div style="display:flex;gap:32px;margin-top:16px;">
+        <div style="background:rgba(255,255,255,0.12);padding:14px 28px;border-radius:30px;font-size:24px;color:rgba(255,255,255,0.85);font-weight:600;">Kelompok 1</div>
+        <div style="background:rgba(255,255,255,0.12);padding:14px 28px;border-radius:30px;font-size:24px;color:rgba(255,255,255,0.85);font-weight:600;">Fakom UI — 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+</body>
+</html>
